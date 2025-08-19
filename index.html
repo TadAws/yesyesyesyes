@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welther Inc. - Innovative Technology Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+ <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="image/logo.png" alt="Welther Logo" class="logo-img">
+            <span class="logo-text">WELTHER INC</span>
+        </a>
+        
+        <!-- Hamburger Menu for Mobile -->
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="about.html">About</a></li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">
+                    Services 
+                    <i class="fas fa-chevron-down dropdown-icon"></i>
+                </a>
+                <div class="dropdown-content">
+                    <a href="apps.html">Apps</a>
+                    <a href="os.html">OS</a>
+                    <a href="games.html">Games</a>
+                </div>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Welther Inc.</h1>
+            <p>Welther Inc is a visionary tech company focused on mental wellness and beyond. We currently specialize in mental health applications and plan to expand into full-fledged operating systems and engaging games soon.</p>
+            <a href="#services" class="cta-button">Explore Our Products <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></a>
+        </div>
+        <div class="floating-element float-1"></div>
+        <div class="floating-element float-2"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="section-title">
+            <h2>Our Services</h2>
+            <p>We provide cutting-edge solutions across multiple domains</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Mobile Applications</h3>
+                <p>We create apps that suit your needs, help you be a better person, and most important of all, make you the happiest you can be.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3>Operating Systems</h3>
+                <p>Our future custom-built OS will have no bloatware, no paid membership, and will require the least amount of system requirements possible</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3>Game Development</h3>
+                <p>Our future games should provide you with a great experience, we aim for customer satisfaction and fun, instead of greed and let you pay for anything.</p>
+            </div>
+        </div>
+    </section>
+
+     <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>About Welther</h4>
+                <p style="color: var(--light-gray); line-height: 1.7;">We are a futuristic and minimalist tech company currently focusing on making apps, preferably for your health but we will expand out of that genre later on! We will also add future games and OS(Using linux) to better enhance out userbase!</p>
+                
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="apps.html">Mobile Applications</a></li>
+                    <li><a href="os.html">Operating Systems</a></li>
+                    <li><a href="games.html">Game Development</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-links">
+                    <li><i class="fas fa-envelope"></i> contact@weltherinc.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Welther Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate service cards
+            const serviceCards = document.querySelectorAll('.service-card');
+            const appImage = document.querySelector('.app-image');
+            const appContent = document.querySelector('.app-content');
+            
+            // Check if elements are in viewport
+            function isInViewport(element) {
+                const rect = element.getBoundingClientRect();
+                return (
+                    rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.75
+                );
+            }
+            
+            // Animate elements when they come into view
+            function animateOnScroll() {
+                serviceCards.forEach(card => {
+                    if (isInViewport(card) && !card.classList.contains('animate')) {
+                        card.classList.add('animate');
+                    }
+                });
+            }
+            
+            // Initial check
+            animateOnScroll();
+            
+            // Listen for scroll events
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // Add hover effect to service cards
+            serviceCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+
+<script>
+    // Mobile navbar functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            const dropdowns = document.querySelectorAll('.dropdown');
+            
+            // Toggle mobile menu
+            hamburger.addEventListener('click', function(e) {
+                e.stopPropagation();
+                navLinks.classList.toggle('active');
+                console.log('Menu toggled. Active state:', navLinks.classList.contains('active'));
+            });
+            
+            // Toggle dropdowns on mobile
+            dropdowns.forEach(dropdown => {
+                const dropdownToggle = dropdown.querySelector('.dropdown-toggle');
+                
+                dropdownToggle.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        dropdown.classList.toggle('active');
+                    }
+                });
+            });
+            
+            // Close menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768 && navLinks.classList.contains('active')) {
+                    if (!e.target.closest('.nav-links') && !e.target.closest('#hamburger')) {
+                        navLinks.classList.remove('active');
+                        
+                        // Close any open dropdowns
+                        dropdowns.forEach(dropdown => {
+                            dropdown.classList.remove('active');
+                        });
+                    }
+                }
+            });
+        });
+</script>
+</body>
+</html>
